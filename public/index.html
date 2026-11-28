@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pocket Producer — Hybrid Script Doctor for Short-Form Creators</title>
+  <meta name="description" content="Paste a draft script and get hook alternatives, a one-line summary and an opening fix — powered by Firebase AI Logic hybrid inference: Gemini Nano on-device when available, Gemini in the cloud when it matters." />
+  <link rel="stylesheet" href="./styles.css" />
+  <!-- Firebase JS SDK v13.3.0 via the official CDN. KEEP IN SYNC with
+       SDK_VERSION in js/config.js. -->
+  <script type="importmap">
+    {
+      "imports": {
+        "firebase/app": "https://www.gstatic.com/firebasejs/13.3.0/firebase-app.js",
+        "firebase/ai": "https://www.gstatic.com/firebasejs/13.3.0/firebase-ai.js",
+        "firebase/auth": "https://www.gstatic.com/firebasejs/13.3.0/firebase-auth.js",
+        "firebase/firestore": "https://www.gstatic.com/firebasejs/13.3.0/firebase-firestore.js",
+        "firebase/app-check": "https://www.gstatic.com/firebasejs/13.3.0/firebase-app-check.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">🎬</div>
+      <div>
+        <h1>Pocket Producer</h1>
+        <p class="tagline">A hybrid script doctor for short-form creators.<br />
+        On-device when it can be. In the cloud when it counts.</p>
+      </div>
+    </div>
+    <div class="chips">
+      <span id="modeChip" class="chip" data-state="local">LOCAL DEMO MODE</span>
+      <span id="nanoChip" class="chip chip-nano">Gemini Nano: checking…</span>
+      <button id="prepBtn" class="btn btn-ghost" hidden>Prepare on-device model</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="how" aria-label="How the hybrid works">
+      <div class="how-item">
+        <span class="how-kicker how-ondevice">ON-DEVICE</span>
+        <strong>Gemini Nano</strong>
+        <p>Hooks, summary &amp; opening fix — instant, free, private, works offline.</p>
+      </div>
+      <div class="how-item">
+        <span class="how-kicker how-cloud">CLOUD</span>
+        <strong>Gemini</strong>
+        <p>Deep rewrite for long drafts — the heavy lifting goes to the cloud.</p>
+      </div>
+      <div class="how-item">
+        <span class="how-kicker how-private">PRIVATE</span>
+        <strong>On-device only</strong>
+        <p>Sensitive drafts never leave this device — or we tell you instead of guessing.</p>
+      </div>
+    </section>
+
+    <section class="card">
+      <label class="field-label" for="scriptInput">Your draft script</label>
+      <textarea id="scriptInput" rows="9"
+        placeholder="Paste your Shorts / Reels / TikTok script draft here…"></textarea>
+      <div class="row row-between">
+        <span id="charCount" class="muted">0 characters</span>
+        <span class="row">
+          <button id="sampleBtn" class="btn btn-ghost" type="button">Try a sample script</button>
+          <button id="clearBtn" class="btn btn-ghost" type="button">Clear</button>
+        </span>
+      </div>
+
+      <div class="private-row">
+        <label class="switch">
+          <input type="checkbox" id="privateToggle" />
+          <span class="slider" aria-hidden="true"></span>
+          <span class="switch-label"><strong>Private Mode</strong> — on-device only.
+          Your script never leaves this device; if Gemini Nano is unavailable,
+          we tell you instead of quietly using the cloud.</span>
+        </label>
+      </div>
+
+      <div class="row actions">
+        <button id="analyzeBtn" class="btn btn-primary" type="button">Analyze script</button>
+        <button id="rewriteBtn" class="btn btn-secondary" type="button">Deep rewrite (cloud)</button>
+      </div>
+      <p id="statusLine" class="status" aria-live="polite"></p>
+    </section>
+
+    <section id="resultCard" class="card" hidden>
+      <div class="row row-between">
+        <h2>Analysis</h2>
+        <span id="sourceBadge" class="badge badge-unknown">SOURCE UNKNOWN</span>
+      </div>
+      <h3>3 hook alternatives</h3>
+      <ol id="hooksList" class="hooks"></ol>
+      <h3>One-line summary</h3>
+      <p id="summaryText"></p>
+      <h3>Fix your opening</h3>
+      <p id="fixText"></p>
+      <details id="rawFallback" hidden>
+        <summary>Raw model reply</summary>
+        <pre></pre>
+      </details>
+      <div class="row actions">
+        <button id="saveBtn" class="btn btn-ghost" type="button">Save analysis</button>
+      </div>
+    </section>
+
+    <section id="rewriteCard" class="card" hidden>
+      <div class="row row-between">
+        <h2>Deep rewrite</h2>
+        <span id="rewriteBadge" class="badge badge-unknown">SOURCE UNKNOWN</span>
+      </div>
+      <pre id="rewriteText" class="rewrite"></pre>
+    </section>
+
+    <section class="card">
+      <h2>Saved analyses</h2>
+      <p id="historyNote" class="muted"></p>
+      <ul id="historyList" class="history"></ul>
+    </section>
+  </main>
+
+  <footer>
+    <p>Built with <strong>Firebase AI Logic</strong> hybrid inference
+    (<code>PREFER_ON_DEVICE</code> · <code>ONLY_ON_DEVICE</code> · <code>ONLY_IN_CLOUD</code>).
+    The badge on every result reports the path that actually answered —
+    read from <code>response.inferenceSource</code>, never guessed.</p>
+    <p class="muted">#BuildHybridAI 2026 · Pocket Producer</p>
+  </footer>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>

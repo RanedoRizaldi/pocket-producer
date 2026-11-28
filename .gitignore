@@ -1,0 +1,3 @@
+# Firebase deploy cache / local tooling (never commit credentials)
+.firebase/
+node_modules/

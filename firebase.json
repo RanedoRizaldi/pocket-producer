@@ -1,0 +1,1 @@
+{"hosting":{"headers":[{"headers":[{"key":"Content-Type","value":"text/javascript; charset=utf-8"}],"source":"**/*.js"}],"ignore":["firebase.json","**/.*","**/node_modules/**"],"public":"public","rewrites":[{"destination":"/index.html","source":"**"}]}}
